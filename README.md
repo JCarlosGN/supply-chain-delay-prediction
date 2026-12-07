@@ -75,3 +75,13 @@ Após a comparação inicial entre `LogisticRegression` e `HistGradientBoostingC
   - **Threshold `0.50`:** Acurácia `0.7222` | Precision `0.8579` | Recall `0.5912` | F1 `0.7000`
   - **Threshold `0.40`:** Acurácia `0.7082` | Precision `0.7191` | Recall `0.7677` | F1 `0.7426`
 - **Critério Operacional:** A escolha entre `0.50` (menor volume de alertas falsos e menor carga imediata de intervenção) e `0.40` (maior captura de atrasos reais, com ~28,1% de falsos positivos entre os alertas) depende do custo relativo entre ação preventiva indevida e falha de SLA/atraso na operação.
+
+---
+
+## 📉 8. Camada de BI e Simulação de Decisão (Power BI)
+
+Para operacionalizar os resultados do modelo preditivo e apoiar a tomada de decisão, o projeto integra as bases **`dataco_powerbi_operacao`** e **`dataco_powerbi_teste_scores`** em um relatório no Power BI (tema escuro `#12161F`, medidas organizadas na pasta `_Medidas`):
+
+- **`01 - Operacional` (Concluída):** visão executiva com filtros globais (`Market`, `Shipping Mode` e `Order_YearMonth`), cinco cartões de KPI (**181 Mil** pedidos, **99 Mil** pedidos atrasados, **54,8%** de taxa de atraso, **$36,78 Mi** de receita total e **$20,13 Mi** de receita em risco), gráfico combinado de evolução mensal (volume de pedidos vs. taxa de atraso) e análise de receita em risco por mercado e região.
+- **`02 - Fatores de Risco` (Em desenvolvimento):** análise diagnóstica de gargalos por modalidade de envio (`Shipping Mode`), prazo agendado e janelas temporais.
+- **`03 - Simulação de Threshold` (Planejada):** simulação de cenários comparando os limiares **`0.50`** e **`0.40`** para avaliar o impacto sobre atrasos capturados, alertas gerados e receita exposta.
